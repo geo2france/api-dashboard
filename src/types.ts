@@ -9,6 +9,8 @@ export type RouteConfig = {
     element: React.ReactNode;
     children?: RouteConfig[];
     hidden?: boolean;
+    href?: string;
+    target?: "_self" | "_blank";
   }
 
 export type Partner = {

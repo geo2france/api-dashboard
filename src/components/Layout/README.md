@@ -75,3 +75,37 @@ const App: React.FC = () => {
 export default App;
 
 ```
+## Liens externes et mode d'ouverture
+
+Lors de la déclaration des pages en tant qu'enfants de `DashboardApp`,
+la propriété `target` permet de définir le mode d'ouverture d'un lien :
+
+- `_self` : onglet courant (comportement par défaut).
+- `_blank` : nouvel onglet.
+
+Le composant `ExternalLink` permet d'ajouter un lien externe dans
+le menu sans créer de route interne à l'application.
+
+```tsx
+import { DashboardApp, ExternalLink } from "@geo2france/api-dashboard";
+import { HomePage } from './pages/home';
+import { Page1 } from './pages/page1';
+
+const App: React.FC = () => {
+  return (
+    <DashboardApp title="Api-dashboard">
+      <HomePage title="Accueil" />
+      <Page1 title="Première page" target="_blank" />
+      <ExternalLink
+        title="Géo2France"
+        href="https://www.geo2france.fr/"
+        target="_blank"
+        icon="ri:external-link-line"
+      />
+    </DashboardApp>
+  )
+};
+```
+
+La propriété `href` est obligatoire pour un `ExternalLink`.
+Les liens externes peuvent également être déclarés dans un `PagesGroup`.

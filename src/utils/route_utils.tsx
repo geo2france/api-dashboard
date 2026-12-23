@@ -7,8 +7,8 @@ import React from "react";
 type MenuItem = Required<MenuProps>['items'][number];
 
 export const generateRoutes = (routes: RouteConfig[]) =>
-    routes.map((route) => (
-      <Route key={route.path} path={route.path} element={route.children ? <Outlet /> :  route.element}>
+    routes.filter((route) => !route.href).map((route) => (
+      <Route key={route.path} path={route.path} element={route.children ? <Outlet /> : route.element}>
         {route.children && generateRoutes(route.children)}
       </Route>
     ));
@@ -17,10 +17,23 @@ export const generateRoutes = (routes: RouteConfig[]) =>
 export const generateMenuItems = (routes: RouteConfig[], parentPath = ""): MenuItem[] => {
     const out = routes.filter((route)=> route.hidden != true).map((route) => {
         const fullPath = `${parentPath}/${route.path}`;
+
+        const label = route.label || route.path;
+        const rel = route.target === "_blank" ? "noopener noreferrer" : undefined;
     
         const menuItem: MenuItem = {
-        key: fullPath,
-        label: route.children ? <> {route.label || route.path}</> : <NavLink to={fullPath}>{route.label || route.path}</NavLink>,
+        key: fullPath,        
+        label: route.children ? (
+            <>{label}</>
+        ) : route.href ? (
+            <a href={route.href} target={route.target} rel={rel}>
+                {label}
+            </a>
+        ) : (
+            <NavLink to={fullPath} target={route.target} rel={rel}>
+                {label}
+            </NavLink>
+        ),
         icon: route.icon,
         ...(route.children && { children: generateMenuItems(route.children, fullPath) }), // Ajout conditionnel des enfants. Legacy
         };

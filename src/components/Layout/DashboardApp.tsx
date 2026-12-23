@@ -34,6 +34,12 @@ export interface PageProps {
    * Optionnel, si non renseigné, construit à partir du title (slug).*/
   path?: string
 
+  /** URL d'un lien externe. */
+  href?: string
+
+  /** Mode d'ouverture du lien. Par défaut, dans l'onglet courant. */
+  target?: "_self" | "_blank"
+
   /** Icône de la page. 
    * Composant ou nom (iconify) de l'icone */
   icon?: ReactElement | string
@@ -136,7 +142,9 @@ const DashboardApp: React.FC<DashboardConfig> = ({children, theme, visualIdentit
                 path: c.props.path ?? slug(c.props.title ?? idx),
                 element:c,
                 hidden:c.props.hidden ?? false,
-                icon:renderIcon(c.props.icon)
+                icon:renderIcon(c.props.icon),                
+                href: c.props.href,
+                target: c.props.target,
               }
             )
             )
@@ -147,7 +155,9 @@ const DashboardApp: React.FC<DashboardConfig> = ({children, theme, visualIdentit
                     path: page.props.path ?? slug(page.props.title ?? String(idx)),
                     element:page,
                     hidden:page.props.hidden ?? false,
-                    icon:renderIcon(page.props.icon)
+                    icon:renderIcon(page.props.icon),
+                    href: page.props.href,
+                    target: page.props.target
                 })
       }
     }) : routes_legacy ?? [] ; // Pour rétro-compatibiltié
@@ -197,4 +207,13 @@ export default DashboardApp;
 /** Regrouper des pages dans le menu */
 export const PagesGroup:React.FC<PageProps> = ({children}:PageProps) => {
   return children
+}
+
+interface ExternalLinkProps extends PageProps {
+  href: string
+}
+
+/** Ajouter un lien externe dans le menu */
+export const ExternalLink: React.FC<ExternalLinkProps> = () => {
+  return null
 }
