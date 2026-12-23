@@ -24,7 +24,7 @@ import DashboardChart from "./components/DashboardChart/DashboardChart";
 import MapLegend from "./components/MapLegend/MapLegend";
 
 // Layout
-import DashboardApp, { PagesGroup } from "./components/Layout/DashboardApp";
+import DashboardApp, { PagesGroup, ExternalLink } from "./components/Layout/DashboardApp";
 import DashboardSider from "./components/Layout/Sider";
 import DashboardPage from "./components/DashboardPage/Page";
 import DashboardElement from "./components/DashboardElement/DashboardElement"
@@ -43,6 +43,7 @@ export {
     DashboardSider,
     DashboardApp,
     PagesGroup,
+    ExternalLink,
  } 
 
 

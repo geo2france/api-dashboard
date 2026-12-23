@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DashboardApp, PageProps, PagesGroup } from '../..';
+import { DashboardApp, PageProps, PagesGroup, ExternalLink } from '../..';
 import { DSL_DashboardPage as DashboardPage} from '../DashboardPage/Page';
 import type { ThemeName } from '../../theme';
 
@@ -59,4 +59,41 @@ export const Default: Story = {
     }
   }
 
+}
+
+/** Navigation interne et liens externes */
+export const ExternalLinks: Story = {
+  ...Default,
+  args: {
+    ...Default.args,
+    children: [
+      <DemoPage title="Accueil" icon="akar-icons:home-alt1" />,
+
+      <DemoPage
+        title="Page dans un nouvel onglet"
+        target="_blank"
+      />,
+
+      <ExternalLink
+        title="Lien externe"
+        href="https://www.geo2france.fr/"
+      />,
+
+      <ExternalLink
+        title="Lien externe dans un nouvel onglet"
+        href="https://www.geo2france.fr/"
+        target="_blank"
+        icon="ri:external-link-line"
+      />,
+
+      <PagesGroup title="Groupe de pages">
+        <DemoPage title="Page interne" />
+        <ExternalLink
+          title="Lien externe"
+          href="https://www.geo2france.fr/"
+          target="_blank"
+        />
+      </PagesGroup>
+    ]
+  }
 }
